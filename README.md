@@ -1,32 +1,47 @@
 # AI Investor Intelligence Platform
 
-A single-file Python prototype for extracting financial information from annual-report PDFs and answering questions using retrieval-augmented generation (RAG).
+A single-file Python prototype for extracting financial information from annual-report PDFs and answering questions with retrieval-augmented generation (RAG).
 
 ## Implemented in the current source
 - PDF text extraction using `pdfplumber`.
 - Text chunking using LangChain's `RecursiveCharacterTextSplitter`.
-- Embedding generation through Azure OpenAI.
+- Embeddings through Azure OpenAI.
 - Vector document upload and retrieval through Azure AI Search.
 - Structured KPI extraction using GPT-4o JSON responses.
 - PostgreSQL persistence for companies, reports and extracted KPIs.
-- FastAPI application routes and a RAG question-answering path.
+- FastAPI routes and a RAG question-answering path.
 
 ## Technology
-Python, FastAPI, Pydantic Settings, PostgreSQL/psycopg2, pdfplumber, LangChain text splitters, Azure OpenAI and Azure AI Search.
+Python, FastAPI, PostgreSQL/psycopg2, pdfplumber, LangChain, Azure OpenAI and Azure AI Search.
 
-## Source layout
-The current implementation is stored in the extensionless file `Source code`. It is a single-file prototype rather than a packaged Python application.
+## Quick start
+Python 3.10+ is recommended.
 
-## Setup status
-The repository does not currently include a dependency lockfile, `requirements.txt`, database schema migrations, sample annual reports, or the `static/` and `templates/` directories mounted by the FastAPI application. Therefore a reproducible end-to-end setup cannot be guaranteed from this repository alone.
+```bash
+git clone https://github.com/krishsinghal3131/ai-investor-intelligence-platform.git
+cd ai-investor-intelligence-platform
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-Before running, install the imports used by the source, configure Azure OpenAI, Azure AI Search and PostgreSQL environment variables, and supply the required static/template directories. Do not use the placeholder database password in production; provide a strong secret through the environment.
+Configure the Azure OpenAI, Azure AI Search and PostgreSQL settings referenced in `app.py` using environment variables. Do not commit credentials. The source mounts `static/` and `templates/`; those directories are not currently tracked, so the full web application may not start until they are supplied. A PostgreSQL database and schema are also required.
+
+## Repository structure
+```text
+app.py           FastAPI/RAG prototype
+requirements.txt Python dependency ranges
+```
 
 ## Security and data
-Never commit Azure keys, database passwords, customer documents or other confidential financial data. Treat extracted financial information as unverified until checked against the source report.
+Never commit Azure keys, database passwords, customer documents or confidential financial data. Treat extracted financial information as unverified until checked against the source report.
+
+## Validation
+GitHub Actions performs a Python syntax compilation check only. It does not verify Azure connectivity, database migrations, PDF extraction quality or end-to-end application behaviour.
 
 ## Limitations
-This repository documents the code currently committed. It does not claim production readiness, validated financial advice, measured extraction accuracy or successful deployment.
+This is a prototype, not a production financial-advice system. No measured extraction accuracy, validated financial recommendations or successful deployment is claimed. The project still needs schema migrations, sample fixtures, static/template assets and integration tests.
 
 ## License
 No license file is currently present.
